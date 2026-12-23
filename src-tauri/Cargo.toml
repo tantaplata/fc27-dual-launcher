@@ -1,0 +1,23 @@
+[package]
+name = "fc27-dual-launcher"
+version = "0.1.0"
+description = "Dual-mode Mod Manager & Anti-Ban Launcher for EA SPORTS FC 27 (Career Modded vs Ultimate Team Clean)"
+authors = ["FC27 Dual Launcher"]
+edition = "2021"
+
+[lib]
+name = "fc27_dual_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.33"
+walkdir = "2"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"

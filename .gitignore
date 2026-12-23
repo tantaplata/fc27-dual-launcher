@@ -1,0 +1,11 @@
+# Rust / Tauri build artifacts
+/src-tauri/target/
+/src-tauri/gen/
+**/target/
+Cargo.lock
+
+# Local agent skills / IDE / OS files
+.agents/
+.DS_Store
+Thumbs.db
+*.log

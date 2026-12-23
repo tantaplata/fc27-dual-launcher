@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC 27 Dual Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar: Brand + Navigation Tabs + Language + Settings -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <img id="brand-logo-img" src="logo.png" alt="FC 27 Dual Launcher" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-text">
+          <h1>FC 27 Dual Launcher</h1>
+          <p class="brand-meta" id="header-meta">EA App &middot; Verificando…</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Secciones">
+        <button id="nav-launcher" class="nav-tab is-active" role="tab" aria-selected="true" data-view="launcher" data-i18n="tabLauncher">Launcher</button>
+        <button id="nav-lta" class="nav-tab" role="tab" aria-selected="false" data-view="lta" data-i18n="tabLta">LTA MOD 27</button>
+        <button id="nav-other" class="nav-tab" role="tab" aria-selected="false" data-view="other" data-i18n="tabOtherMods">Otros Mods</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="lang-es" class="lang-btn is-active" data-lang="es">ES</button>
+          <button id="lang-en" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button id="btn-refresh" class="btn-icon" aria-label="Actualizar estado" title="Actualizar estado">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+        <button id="btn-settings" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span data-i18n="settings">Configuración</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- System Alert -->
+    <div id="alert-banner" class="alert-banner hidden" role="status" aria-live="polite">
+      <span id="alert-text" class="alert-text"></span>
+      <button id="btn-alert-action" class="btn btn-secondary alert-action hidden"></button>
+    </div>
+
+    <!-- VIEW 1: LAUNCHER -->
+    <main id="view-launcher" class="workspace">
+      <section class="stage-card" aria-label="Launch mode">
+        <div class="segmented-control" role="tablist">
+          <button id="tab-career" class="segment is-selected" role="tab" aria-selected="true" data-mode="career">
+            <span class="segment-title" data-i18n="modeCareer">Modo Carrera</span>
+            <span class="segment-sub" data-i18n="modeCareerSub">Offline · Mods activos</span>
+          </button>
+          <button id="tab-ut" class="segment" role="tab" aria-selected="false" data-mode="ut">
+            <span class="segment-title" data-i18n="modeUt">Ultimate Team</span>
+            <span class="segment-sub" data-i18n="modeUtSub">Online · 100% limpio</span>
+          </button>
+        </div>
+
+        <div class="stage-body">
+          <div class="stage-heading-group">
+            <div class="eyebrow-row">
+              <span id="stage-eyebrow" class="eyebrow">Entorno offline con mods</span>
+              <span id="stage-active-tag" class="status-tag hidden" data-i18n="activeProfileTag">Perfil activo</span>
+            </div>
+            <h2 id="stage-title">Modo Carrera</h2>
+            <p id="stage-desc" class="stage-desc"></p>
+          </div>
+
+          <ul id="stage-checklist" class="preflight-list"></ul>
+
+          <div class="stage-footer">
+            <button id="btn-primary-launch" class="btn btn-primary btn-launch">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="icon-play">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <span id="btn-primary-label">Jugar Modo Carrera</span>
+            </button>
+            <p id="stage-footnote" class="stage-footnote"></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector-col">
+        <section class="surface-card">
+          <div class="card-bar">
+            <h3 data-i18n="envStatus">Estado del entorno</h3>
+            <span id="integrity-status" class="inline-status">--</span>
+          </div>
+
+          <dl class="metrics-grid">
+            <div class="metric">
+              <dt data-i18n="statSnapshot">Snapshot base</dt>
+              <dd id="stat-snapshot">--</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="statExtra">Extra en juego</dt>
+              <dd id="stat-extra">0</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="statVault">En bóveda (0 GB)</dt>
+              <dd id="stat-quarantine">0</dd>
+            </div>
+            <div class="metric">
+              <dt data-i18n="statFirewall">Escudo Firewall</dt>
+              <dd id="stat-firewall">Online</dd>
+            </div>
+          </dl>
+
+          <details class="tools-disclosure">
+            <summary data-i18n="maintenanceTitle">Herramientas de mantenimiento</summary>
+            <div class="disclosure-grid">
+              <button id="btn-snapshot" class="btn btn-ghost" data-i18n="btnSnapshot">Crear Snapshot Limpio</button>
+              <button id="btn-backup-career" class="btn btn-ghost" data-i18n="btnBackupCareer">Backup Carrera (1 clic)</button>
+              <button id="btn-open-backups" class="btn btn-ghost" data-i18n="btnOpenBackups">Abrir carpeta Backups</button>
+              <button id="btn-quarantine" class="btn btn-ghost" data-i18n="btnQuarantine">Mover a Bóveda</button>
+              <button id="btn-restore" class="btn btn-ghost" data-i18n="btnRestore">Restaurar Bóveda</button>
+              <button id="btn-clean-cache" class="btn btn-ghost" data-i18n="btnCleanCache">Limpiar Caché XML</button>
+              <button id="btn-toggle-fw" class="btn btn-ghost" data-i18n="btnToggleFw">Alternar Firewall</button>
+              <button id="btn-disk-usage" class="btn btn-ghost" data-i18n="btnDiskUsage">Ver espacio en disco</button>
+            </div>
+            <div id="disk-usage-box" class="disk-usage-box hidden"></div>
+            <div class="restore-row">
+              <div class="form-group league-select-group">
+                <label for="backup-restore-select" data-i18n="restoreBackupLabel">Restaurar backup de Carrera</label>
+                <select id="backup-restore-select" class="select-control"></select>
+              </div>
+              <button id="btn-restore-backup" class="btn btn-secondary" data-i18n="btnRestoreBackup">Restaurar</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="surface-card log-card">
+          <div class="card-bar">
+            <h3 data-i18n="activityLog">Registro de actividad</h3>
+            <button id="btn-clear-log" class="btn-link" data-i18n="clear">Limpiar</button>
+          </div>
+          <div id="activity-log" class="log-box" role="log" aria-live="polite">
+            <div class="log-entry info">FC 27 Dual Launcher listo.</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- VIEW 2: LTA MOD 27 STAND -->
+    <main id="view-lta" class="stand-layout hidden">
+      <section class="surface-card stand-hero">
+        <h2 data-i18n="ltaTitle">Stand LTA MOD 27</h2>
+        <p class="stage-desc" data-i18n="ltaDesc"></p>
+
+        <div class="stand-grid">
+          <div class="subcard">
+            <h3 data-i18n="ltaStep1Title">1. Asistente de instalación (1 clic)</h3>
+            <p class="subcard-desc" data-i18n="ltaStep1Desc"></p>
+            <button id="btn-lta-preset" class="btn btn-secondary">
+              <span data-i18n="ltaWizardBtn">Seleccionar carpeta LTA MOD 27</span>
+            </button>
+          </div>
+
+          <div class="subcard">
+            <h3 data-i18n="ltaStep2Title">2. Perfil automático por liga en FMM</h3>
+            <p class="subcard-desc" data-i18n="ltaStep2Desc"></p>
+
+            <div class="league-row">
+              <div class="form-group league-select-group">
+                <label for="league-select" data-i18n="leagueLabel">Liga / División</label>
+                <select id="league-select" class="select-control">
+                  <option value="chile">Chile — Primera División</option>
+                  <option value="chile_b">Chile — Ascenso (Primera B)</option>
+                  <option value="argentina">Argentina — LPF</option>
+                  <option value="argentina_b">Argentina — B Nacional</option>
+                  <option value="brasil">Brasil — Serie A</option>
+                  <option value="brasil_b">Brasil — Serie B</option>
+                  <option value="ecuador">Ecuador — LigaPro A</option>
+                  <option value="ecuador_b">Ecuador — LigaPro B</option>
+                  <option value="colombia">Colombia — Liga BetPlay</option>
+                  <option value="mexico">México — Liga MX</option>
+                  <option value="peru">Perú — Liga 1</option>
+                  <option value="uruguay">Uruguay — Liga AUF</option>
+                  <option value="paraguay">Paraguay — Primera</option>
+                  <option value="bolivia">Bolivia — Primera</option>
+                  <option value="venezuela">Venezuela — FUTVE</option>
+                </select>
+              </div>
+              <button id="btn-apply-league" class="btn btn-primary" data-i18n="applyInFmm">Aplicar perfil en FMM</button>
+            </div>
+
+            <div class="league-options">
+              <label class="toggle-item">
+                <input id="opt-closs" type="checkbox" checked />
+                <span data-i18n="optCloss">Relatos Mariano Closs y Diego Latorre</span>
+              </label>
+              <label class="toggle-item">
+                <input id="opt-2027" type="checkbox" />
+                <span data-i18n="opt2027">Empezar carrera en 2027 (Sudamérica)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: OTHER MODS (GENERIC) -->
+    <main id="view-other" class="stand-layout hidden">
+      <section class="surface-card stand-hero">
+        <div class="card-bar">
+          <div>
+            <h2 data-i18n="otherTitle">Otros Mods (Genérico)</h2>
+            <p class="stage-desc" data-i18n="otherDesc"></p>
+          </div>
+          <div class="topbar-actions">
+            <button id="btn-reload-mods" class="btn btn-ghost" data-i18n="refreshModsBtn">Recargar biblioteca</button>
+            <button id="btn-import-mods" class="btn btn-secondary" data-i18n="importModsBtn">Importar archivos .fifamod</button>
+          </div>
+        </div>
+
+        <div class="other-grid">
+          <div class="subcard">
+            <div class="card-bar">
+              <h3 data-i18n="modsLibraryTitle">Biblioteca de mods en FMM</h3>
+              <span id="other-selected-count" class="inline-status">0</span>
+            </div>
+            <div id="mods-library-list" class="mods-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="form-group">
+              <label for="custom-profile-name" data-i18n="profileNameLabel">Nombre del perfil en FMM</label>
+              <input id="custom-profile-name" type="text" placeholder="Ej. Carrera Realism Mod" />
+            </div>
+            <p class="subcard-desc" data-i18n="orderHint">Orden de carga (más abajo = mayor prioridad)</p>
+            <div id="selected-order-list" class="mods-list order-list"></div>
+            <button id="btn-create-custom-profile" class="btn btn-primary btn-full" data-i18n="createProfileBtn">
+              Crear y activar perfil en FMM
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title" data-i18n="modalTitle">Configuración</h2>
+        <button id="btn-close-modal" class="btn-icon" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-section">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cfg-platform" data-i18n="lblPlatform">Plataforma</label>
+              <select id="cfg-platform" class="select-control">
+                <option value="eaapp">EA App</option>
+                <option value="steam">Steam</option>
+                <option value="epic">Epic Games</option>
+              </select>
+            </div>
+            <div id="steam-appid-group" class="form-group hidden">
+              <label for="cfg-steam-appid" data-i18n="lblSteamAppId">Steam App ID (opcional)</label>
+              <input id="cfg-steam-appid" type="text" placeholder="3405690" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-game-dir" data-i18n="lblGameDir">Carpeta de instalación de FC 27</label>
+            <div class="input-row">
+              <input id="cfg-game-dir" type="text" placeholder="C:\Program Files\EA Games\EA SPORTS FC 27" />
+              <button class="btn btn-secondary browse-btn" data-target="cfg-game-dir" data-type="dir" data-i18n="browse">Examinar</button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="cfg-game-exe" data-i18n="lblGameExe">Ejecutable</label>
+              <input id="cfg-game-exe" type="text" placeholder="FC27.exe" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-ea-app" data-i18n="lblEaApp">EA App (.exe)</label>
+              <div class="input-row">
+                <input id="cfg-ea-app" type="text" placeholder="…\EADesktop.exe" />
+                <button class="btn btn-secondary browse-btn" data-target="cfg-ea-app" data-type="exe" data-i18n="browse">Examinar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-group">
+            <label for="cfg-fmm" data-i18n="lblFmm">FIFA Mod Manager (.exe)</label>
+            <div class="input-row">
+              <input id="cfg-fmm" type="text" placeholder="…\FIFA Mod Manager.exe" />
+              <button class="btn btn-secondary browse-btn" data-target="cfg-fmm" data-type="exe" data-i18n="browse">Examinar</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-live-editor" data-i18n="lblLiveEditor">Live Editor (.exe)</label>
+            <div class="input-row">
+              <input id="cfg-live-editor" type="text" placeholder="…\Launcher.exe" />
+              <button class="btn btn-secondary browse-btn" data-target="cfg-live-editor" data-type="exe" data-i18n="browse">Examinar</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-user-data" data-i18n="lblUserData">Datos de usuario (%LOCALAPPDATA%\EA SPORTS FC 27)</label>
+            <div class="input-row">
+              <input id="cfg-user-data" type="text" placeholder="C:\Users\…\AppData\Local\EA SPORTS FC 27" />
+              <button class="btn btn-secondary browse-btn" data-target="cfg-user-data" data-type="dir" data-i18n="browse">Examinar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section toggles-group">
+          <label class="toggle-item">
+            <input id="cfg-fw-shield" type="checkbox" />
+            <span data-i18n="togFwShield">Activar Escudo Firewall automáticamente en Modo Carrera</span>
+          </label>
+          <label class="toggle-item">
+            <input id="cfg-auto-quarantine" type="checkbox" />
+            <span data-i18n="togAutoVault">Mover mods a la bóveda (0 GB) automáticamente al iniciar UT</span>
+          </label>
+          <label class="toggle-item">
+            <input id="cfg-launch-le" type="checkbox" />
+            <span data-i18n="togLaunchLe">Abrir Live Editor junto con FIFA Mod Manager en Modo Carrera</span>
+          </label>
+          <label class="toggle-item">
+            <input id="cfg-auto-clean-cache" type="checkbox" />
+            <span data-i18n="togAutoCache">Limpiar dynamicLocDB-*.xml y overrideAutodetect.lua al cambiar de modo</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="footer-right">
+          <button id="btn-autodetect" class="btn btn-ghost" data-i18n="btnAutodetect">Auto-detectar rutas</button>
+          <button id="btn-desktop-shortcut" class="btn btn-ghost" data-i18n="btnDesktopShortcut">Acceso directo en Escritorio</button>
+        </div>
+        <div class="footer-right">
+          <button id="btn-cancel-settings" class="btn btn-secondary" data-i18n="btnCancel">Cancelar</button>
+          <button id="btn-save-settings" class="btn btn-primary" data-i18n="btnSave">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
